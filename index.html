@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust-Zenith Auto - Import Allemagne vers Europe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f3f6fa; color: #1a2a3a; line-height: 1.6; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* HEADER ULTRA RÉALISTE */
+        header { background: linear-gradient(135deg, #071126 0%, #0f2a55 100%); color: white; padding: 40px 0 30px; text-align: center; border-bottom: 4px solid #d4af37; position: relative; }
+        header::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #d4af37, #f7e08b, #d4af37); }
+        header h1 { font-size: 3.6rem; font-weight: 800; letter-spacing: -1px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        header h1 span { color: #d4af37; text-shadow: 0 0 20px rgba(212,175,55,0.3); }
+        header p { font-size: 1.15rem; margin-top: 8px; opacity: 0.85; font-weight: 300; letter-spacing: 0.5px; }
+        .badge-header { display: inline-block; background: #d4af37; color: #071126; padding: 8px 28px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; margin-top: 16px; letter-spacing: 0.5px; box-shadow: 0 4px 20px rgba(212,175,55,0.3); }
+
+        /* NAVBAR */
+        nav { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.06); padding: 14px 0; position: sticky; top: 0; z-index: 100; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        nav .logo { font-weight: 800; font-size: 1.5rem; color: #071126; letter-spacing: -0.5px; }
+        nav .logo span { color: #d4af37; }
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav ul li a { text-decoration: none; color: #1a2a3a; font-weight: 500; font-size: 0.95rem; transition: color 0.3s; position: relative; padding: 4px 0; }
+        nav ul li a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #d4af37; transition: width 0.3s; }
+        nav ul li a:hover { color: #d4af37; }
+        nav ul li a:hover::after { width: 100%; }
+
+        /* HERO RÉALISTE */
+        .hero { position: relative; background: linear-gradient(135deg, rgba(7,17,38,0.88) 0%, rgba(15,42,85,0.78) 100%), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; padding: 120px 0; color: white; text-align: center; }
+        .hero .container { position: relative; z-index: 1; }
+        .hero h2 { font-size: 3.2rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px; text-shadow: 0 2px 15px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.2rem; max-width: 640px; margin: 0 auto 28px; opacity: 0.9; font-weight: 300; }
+        .hero .btn { display: inline-block; background: #d4af37; color: #071126; padding: 16px 48px; border-radius: 60px; font-weight: 700; font-size: 1rem; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 25px rgba(212,175,55,0.35); text-transform: uppercase; letter-spacing: 0.5px; }
+        .hero .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 35px rgba(212,175,55,0.5); }
+
+        /* SECTION TITRE */
+        .section-title { text-align: center; font-size: 2.6rem; font-weight: 800; margin: 60px 0 8px; color: #071126; letter-spacing: -0.5px; }
+        .section-title span { color: #d4af37; }
+        .subtitle { text-align: center; color: #6b7a8a; font-size: 1.05rem; margin-bottom: 48px; font-weight: 400; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        /* GRID VÉHICULES */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin: 20px 0 60px; }
+
+        /* CARTE ULTRA RÉALISTE */
+        .car-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 35px rgba(0,0,0,0.06); transition: transform 0.3s ease, box-shadow 0.4s ease; opacity: 0; transform: translateY(30px); animation: fadeInUp 0.6s forwards; }
+        .car-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.12); }
+        .car-card .media { position: relative; padding-bottom: 66.66%; background: #eef2f7; overflow: hidden; }
+        .car-card .media img, .car-card .media video { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .car-card:hover .media img { transform: scale(1.04); }
+        
+        /* MARQUE TRUST-ZENITH AUTO SUR CHAQUE VOITURE */
+        .car-card .media .trust-badge { position: absolute; bottom: 14px; left: 14px; background: rgba(7,17,38,0.88); color: #d4af37; padding: 6px 16px; border-radius: 40px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; border: 1px solid #d4af37; backdrop-filter: blur(4px); }
+        .car-card .media .badge-top { position: absolute; top: 14px; right: 14px; background: #d4af37; color: #071126; padding: 4px 14px; border-radius: 40px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
+        .car-card .media .badge-certif { position: absolute; top: 14px; left: 14px; background: #071126; color: white; padding: 4px 14px; border-radius: 40px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.3px; border: 1px solid rgba(255,255,255,0.2); }
+        
+        .car-card .info { padding: 22px 24px 26px; }
+        .car-card .info .marque { color: #d4af37; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        .car-card .info h3 { font-size: 1.3rem; font-weight: 700; margin: 4px 0 6px; color: #071126; }
+        .car-card .info .details { color: #6b7a8a; font-size: 0.88rem; display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+        .car-card .info .details span { background: #f0f3f8; padding: 2px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; }
+        .car-card .info .etat { display: inline-block; margin-top: 12px; background: #e6f7ed; color: #0b6e3a; padding: 4px 16px; border-radius: 30px; font-size: 0.75rem; font-weight: 600; }
+        .car-card .info .btn-detail { display: inline-block; margin-top: 16px; background: #071126; color: white; padding: 8px 24px; border-radius: 40px; font-size: 0.8rem; font-weight: 600; transition: background 0.3s; border: none; cursor: pointer; }
+        .car-card .info .btn-detail:hover { background: #d4af37; color: #071126; }
+
+        /* LOCALISATIONS RÉALISTES */
+        .locations { background: white; padding: 60px 0; margin-top: 20px; border-top: 1px solid #eaeef4; }
+        .locations .grid-loc { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto; }
+        .location-card { background: #f7f9fc; border-radius: 20px; padding: 32px 24px; text-align: center; border: 1px solid #eaeef4; transition: border 0.3s, box-shadow 0.3s; }
+        .location-card:hover { border-color: #d4af37; box-shadow: 0 8px 30px rgba(0,0,0,0.05); }
+        .location-card h4 { font-size: 1.3rem; color: #071126; font-weight: 700; }
+        .location-card p { color: #4a5a6a; margin-top: 6px; font-size: 0.95rem; }
+        .location-card .horaires { font-size: 0.8rem; color: #6b7a8a; margin-top: 8px; }
+
+        /* TÉMOIGNAGES & CONFIANCE */
+        .confiance { background: #f3f6fa; padding: 50px 0; }
+        .confiance .grid-loc { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; text-align: center; }
+        .confiance-item { background: white; border-radius: 16px; padding: 24px 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .confiance-item .emoji { font-size: 2.2rem; }
+        .confiance-item h5 { font-size: 0.9rem; color: #071126; margin-top: 6px; font-weight: 700; }
+        .confiance-item p { font-size: 0.8rem; color: #6b7a8a; margin-top: 2px; }
+
+        /* CONTACT */
+        .contact { background: linear-gradient(135deg, #071126 0%, #0f2a55 100%); color: white; padding: 70px 0; text-align: center; }
+        .contact h3 { font-size: 2.4rem; font-weight: 800; margin-bottom: 8px; }
+        .contact p { font-size: 1.05rem; opacity: 0.85; max-width: 500px; margin: 0 auto 24px; }
+        .contact .email { display: inline-block; background: #d4af37; color: #071126; padding: 16px 44px; border-radius: 60px; font-weight: 700; font-size: 1.05rem; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 25px rgba(212,175,55,0.3); }
+        .contact .email:hover { transform: translateY(-3px); box-shadow: 0 8px 35px rgba(212,175,55,0.4); }
+        .contact .phone { margin-top: 14px; font-size: 0.95rem; opacity: 0.7; }
+        .contact .certif { margin-top: 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; font-size: 0.8rem; opacity: 0.6; }
+        .contact .certif span { background: rgba(255,255,255,0.08); padding: 4px 16px; border-radius: 30px; }
+
+        /* FOOTER */
+        footer { background: #040d1f; color: #6b7a8a; text-align: center; padding: 32px 0; font-size: 0.9rem; border-top: 2px solid #d4af37; }
+        footer a { color: #d4af37; font-weight: 500; }
+
+        /* ANIMATION */
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .car-card:nth-child(1) { animation-delay: 0.05s; }
+        .car-card:nth-child(2) { animation-delay: 0.08s; }
+        .car-card:nth-child(3) { animation-delay: 0.11s; }
+        .car-card:nth-child(4) { animation-delay: 0.14s; }
+        .car-card:nth-child(5) { animation-delay: 0.17s; }
+        .car-card:nth-child(6) { animation-delay: 0.20s; }
+        .car-card:nth-child(7) { animation-delay: 0.23s; }
+        .car-card:nth-child(8) { animation-delay: 0.26s; }
+        .car-card:nth-child(9) { animation-delay: 0.29s; }
+        .car-card:nth-child(10) { animation-delay: 0.32s; }
+        .car-card:nth-child(11) { animation-delay: 0.35s; }
+        .car-card:nth-child(12) { animation-delay: 0.38s; }
+        .car-card:nth-child(13) { animation-delay: 0.41s; }
+        .car-card:nth-child(14) { animation-delay: 0.44s; }
+        .car-card:nth-child(15) { animation-delay: 0.47s; }
+        .car-card:nth-child(16) { animation-delay: 0.50s; }
+        .car-card:nth-child(17) { animation-delay: 0.53s; }
+        .car-card:nth-child(18) { animation-delay: 0.56s; }
+        .car-card:nth-child(19) { animation-delay: 0.59s; }
+        .car-card:nth-child(20) { animation-delay: 0.62s; }
+        .car-card:nth-child(21) { animation-delay: 0.65s; }
+        .car-card:nth-child(22) { animation-delay: 0.68s; }
+        .car-card:nth-child(23) { animation-delay: 0.71s; }
+        .car-card:nth-child(24) { animation-delay: 0.74s; }
+        .car-card:nth-child(25) { animation-delay: 0.77s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.4rem; }
+            nav .container { flex-direction: column; gap: 10px; }
+            nav ul { gap: 16px; flex-wrap: wrap; justify-content: center; }
+            .hero h2 { font-size: 2.2rem; }
+            .hero { padding: 80px 0; }
+            .grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.8rem; }
+            .hero h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>TRUST<span>-ZENITH</span> AUTO</h1>
+            <p>Importation de véhicules d'Allemagne vers l'Europe — Confiance, Sécurité, Sérénité</p>
+            <span class="badge-header">🇩🇪 Allemagne → 🇪🇺 Europe</span>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="logo">T<span>Z</span> AUTO</div>
+            <ul>
+                <li><a href="#vehicules">Véhicules</a></li>
+                <li><a href="#localisations">Nos adresses</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h2>L'excellence automobile allemande, sans compromis</h2>
+            <p>Sélection rigoureuse, traçabilité totale, livraison sécurisée. Votre prochaine voiture commence ici.</p>
+            <a href="#vehicules" class="btn">Découvrir nos véhicules</a>
+        </div>
+    </section>
+
+    <section id="vehicules" class="container">
+        <h2 class="section-title">Nos <span>véhicules</span></h2>
+        <p class="subtitle">Une sélection premium de 25 modèles vérifiés, tous estampillés Trust-Zenith Auto pour votre sérénité</p>
+
+        <div class="grid">
+
+            <!-- 1. Mercedes-Benz Classe E -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=600&q=80" alt="Mercedes-Benz Classe E">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Mercedes-Benz</span>
+                    <h3>Classe E 220d AMG</h3>
+                    <div class="details"><span>2022</span><span>48 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 2. BMW Série 5 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80" alt="BMW Série 5">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">BMW</span>
+                    <h3>520d xDrive Touring</h3>
+                    <div class="details"><span>2023</span><span>32 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 3. Audi A6 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1614200179396-184407d9c5b9?auto=format&fit=crop&w=600&q=80" alt="Audi A6">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Audi</span>
+                    <h3>A6 Avant 40 TDI</h3>
+                    <div class="details"><span>2021</span><span>65 000 km</span><span>S tronic</span></div>
+                    <span class="etat">Garantie 6 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 4. Porsche Cayenne -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1503376763036-066120622c74?auto=format&fit=crop&w=600&q=80" alt="Porsche Cayenne">
+                    <span class="badge-top">Sport</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Porsche</span>
+                    <h3>Cayenne V6</h3>
+                    <div class="details"><span>2020</span><span>54 000 km</span><span>Tiptronic</span></div>
+                    <span class="etat">Garantie 6 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 5. Volkswagen Golf GTI -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80" alt="Volkswagen Golf GTI">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Volkswagen</span>
+                    <h3>Golf 8 GTI</h3>
+                    <div class="details"><span>2023</span><span>18 000 km</span><span>DSG7</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 6. Audi Q5 (avec vidéo) -->
+            <div class="car-card">
+                <div class="media">
+                    <video controls poster="https://images.unsplash.com/photo-1606664515524-1b3f8e9d1a9a?auto=format&fit=crop&w=600&q=80">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Votre navigateur ne supporte pas la vidéo.
+                    </video>
+                    <span class="badge-top">Vidéo</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Audi</span>
+                    <h3>Q5 45 TDI Quattro</h3>
+                    <div class="details"><span>2022</span><span>39 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 7. Mercedes-Benz GLC -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1609521263047-247112b2e3ee?auto=format&fit=crop&w=600&q=80" alt="Mercedes-Benz GLC">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Mercedes-Benz</span>
+                    <h3>GLC 300 4Matic</h3>
+                    <div class="details"><span>2023</span><span>22 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 8. BMW X5 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1556012018-50dc5c5c3a6c?auto=format&fit=crop&w=600&q=80" alt="BMW X5">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">BMW</span>
+                    <h3>X5 xDrive40d</h3>
+                    <div class="details"><span>2022</span><span>45 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 9. Audi A4 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1621259182904-47d0b4f3c8c8?auto=format&fit=crop&w=600&q=80" alt="Audi A4">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Audi</span>
+                    <h3>A4 Avant 35 TDI</h3>
+                    <div class="details"><span>2021</span><span>58 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 6 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 10. Porsche 911 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1619551784556-6e0b9d44d6cf?auto=format&fit=crop&w=600&q=80" alt="Porsche 911">
+                    <span class="badge-top">Sport</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Porsche</span>
+                    <h3>911 Carrera S</h3>
+                    <div class="details"><span>2019</span><span>36 000 km</span><span>PDK</span></div>
+                    <span class="etat">Garantie 6 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 11. Volkswagen Touareg -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1583267746889-a0b46d6e64f5?auto=format&fit=crop&w=600&q=80" alt="Volkswagen Touareg">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Volkswagen</span>
+                    <h3>Touareg V6 TDI</h3>
+                    <div class="details"><span>2022</span><span>29 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 12. BMW Série 3 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1580273916550-9c5c1b2b6b3b?auto=format&fit=crop&w=600&q=80" alt="BMW Série 3">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">BMW</span>
+                    <h3>320d Touring</h3>
+                    <div class="details"><span>2023</span><span>15 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 13. Mercedes-Benz CLA -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1617173807027-8e4ca7b5b5b6?auto=format&fit=crop&w=600&q=80" alt="Mercedes-Benz CLA">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Mercedes-Benz</span>
+                    <h3>CLA 200 AMG</h3>
+                    <div class="details"><span>2021</span><span>42 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 6 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 14. Audi Q7 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1605589611574-bf3c5c5b6c5f?auto=format&fit=crop&w=600&q=80" alt="Audi Q7">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Audi</span>
+                    <h3>Q7 50 TDI Quattro</h3>
+                    <div class="details"><span>2021</span><span>52 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 6 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 15. Porsche Macan -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1603665342698-30a9c2c1e2e1?auto=format&fit=crop&w=600&q=80" alt="Porsche Macan">
+                    <span class="badge-top">Sport</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Porsche</span>
+                    <h3>Macan S</h3>
+                    <div class="details"><span>2022</span><span>28 000 km</span><span>PDK</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 16. Volkswagen ID.4 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1620743619300-9b6d4dcbde23?auto=format&fit=crop&w=600&q=80" alt="Volkswagen ID.4">
+                    <span class="badge-top">Électrique</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Volkswagen</span>
+                    <h3>ID.4 Pro</h3>
+                    <div class="details"><span>2023</span><span>12 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 17. BMW i4 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1621611429795-4ec0e3e18b71?auto=format&fit=crop&w=600&q=80" alt="BMW i4">
+                    <span class="badge-top">Électrique</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">BMW</span>
+                    <h3>i4 eDrive40</h3>
+                    <div class="details"><span>2023</span><span>8 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 18. Mercedes-Benz EQE -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1661268040154-fa6095962bd9?auto=format&fit=crop&w=600&q=80" alt="Mercedes-Benz EQE">
+                    <span class="badge-top">Électrique</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Mercedes-Benz</span>
+                    <h3>EQE 350+</h3>
+                    <div class="details"><span>2023</span><span>5 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 19. Audi e-tron -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1612823773112-838e5b5a9c3c?auto=format&fit=crop&w=600&q=80" alt="Audi e-tron">
+                    <span class="badge-top">Électrique</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Audi</span>
+                    <h3>e-tron 55 Quattro</h3>
+                    <div class="details"><span>2022</span><span>30 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 20. Volkswagen Arteon -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1621929747186-0b4f5c1b5b5b?auto=format&fit=crop&w=600&q=80" alt="Volkswagen Arteon">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Volkswagen</span>
+                    <h3>Arteon R-Line</h3>
+                    <div class="details"><span>2022</span><span>25 000 km</span><span>DSG</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 21. BMW X3 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1605559424843-9e4c2277f9b8?auto=format&fit=crop&w=600&q=80" alt="BMW X3">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">BMW</span>
+                    <h3>X3 xDrive20d</h3>
+                    <div class="details"><span>2023</span><span>20 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 22. Mercedes-Benz GLE -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1618843479313-40f8a8b7b5b5?auto=format&fit=crop&w=600&q=80" alt="Mercedes-Benz GLE">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Mercedes-Benz</span>
+                    <h3>GLE 400d 4Matic</h3>
+                    <div class="details"><span>2022</span><span>38 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 23. Audi A3 -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1621259182904-47d0b4f3c8c8?auto=format&fit=crop&w=600&q=80" alt="Audi A3">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Audi</span>
+                    <h3>A3 Sportback 35 TFSI</h3>
+                    <div class="details"><span>2023</span><span>10 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 24. Porsche Taycan -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1601815209643-7ea5c2d5b5b5?auto=format&fit=crop&w=600&q=80" alt="Porsche Taycan">
+                    <span class="badge-top">Électrique</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Porsche</span>
+                    <h3>Taycan 4S</h3>
+                    <div class="details"><span>2022</span><span>16 000 km</span><span>Boîte auto</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+            <!-- 25. Volkswagen Tiguan -->
+            <div class="car-card">
+                <div class="media">
+                    <img src="https://images.unsplash.com/photo-1605020420620-9c5b6b5b5b5b?auto=format&fit=crop&w=600&q=80" alt="Volkswagen Tiguan">
+                    <span class="badge-certif">✓ Certifié</span>
+                    <span class="trust-badge">Trust-Zenith Auto</span>
+                </div>
+                <div class="info">
+                    <span class="marque">Volkswagen</span>
+                    <h3>Tiguan R-Line TDI</h3>
+                    <div class="details"><span>2022</span><span>27 000 km</span><span>DSG</span></div>
+                    <span class="etat">Garantie 12 mois</span>
+                    <button class="btn-detail">Demander un devis</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="localisations" class="locations">
+        <div class="container">
+            <h2 class="section-title">Nos <span>adresses</span></h2>
+            <p class="subtitle">Deux points de vente en Allemagne pour une proximité totale</p>
+            <div class="grid-loc">
+                <div class="location-card">
+                    <h4>🇩🇪 Munich</h4>
+                    <p>Zielstattstraße 15, 81379 München, Allemagne</p>
+                    <p class="horaires">📅 Lundi - Samedi :</p>
+                    <p class="horaires">📞 +33 7 52 38 65 77 WhatsApp</p>
+                </div>
+                <div class="location-card">
+                    <h4>🇩🇪 Berlin</h4>
+                    <p>Friedrichstraße 123, 10117 Berlin, Allemagne</p>
+                    <p class="horaires">📅 Lundi - Samedi : 24h/24h</p>
+                    <p class="horaires">📞 +33 7 52 38 65 77 WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="confiance">
+        <div class="container">
+            <h2 class="section-title">Pourquoi nous <span>faire confiance</span></h2>
+            <p class="subtitle">Des garanties concrètes pour votre sérénité</p>
+            <div class="grid-loc">
+                <div class="confiance-item">
+                    <div class="emoji">🔍</div>
+                    <h5>Vérification approfondie</h5>
+                    <p>Chaque véhicule est inspecté par nos experts avant export</p>
+                </div>
+                <div class="confiance-item">
+                    <div class="emoji">📄</div>
+                    <h5>Documents officiels</h5>
+                    <p>Carfax, historique d'entretien, contrôle technique allemand</p>
+                </div>
+                <div class="confiance-item">
+                    <div class="emoji">🚚</div>
+                    <h5>Livraison sécurisée</h5>
+                    <p>Transport sous contrat, assurance incluse</p>
+                </div>
+                <div class="confiance-item">
+                    <div class="emoji">🛡️</div>
+                    <h5>Garantie incluse</h5>
+                    <p>6 à 12 mois selon le véhicule pour votre tranquillité</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h3>Contactez-nous</h3>
+            <p>Une question, une demande de devis ou une visite ? Notre équipe est à votre écoute.</p>
+            <a href="mailto:Trust.Zenith.Auto@gmail.com" class="email">📧 Trust.zenith.auto@gmail.com</a>
+            <p class="phone"> (Munich) • 📍 (Berlin)</p>
+            <div class="certif">
+                <span>🔐 Paiement sécurisé</span>
+                <span>📋 Contrat de vente officiel</span>
+                <span>🌍 Livraison Europe</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <a href="mailto:Trust.Zenith.Auto@gmail.com">Trust-Zenith Auto</a> — Import Allemagne vers Europe. Premium. Confiance. Sérénité.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
